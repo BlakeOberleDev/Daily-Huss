@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d7d1c3">
+    <meta name="description" content="A simple daily task check-in.">
+    <title>Daily Huss</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Daily Huss home">
+          <span>Daily Huss</span>
+        </a>
+        <span class="today-date" id="today-date"></span>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <h1 id="page-title">In this town, everyone goes out to party, <span>Except me</span></h1>
+      </section>
+
+      <section class="checkin" aria-label="Daily task check-in">
+        <div class="section-heading">
+          <h2>Today</h2>
+          <div class="huss-score" aria-live="polite">
+            <span class="score-number" id="score-number">0</span>
+            <span class="score-copy"><strong>HUSS POINTS</strong></span>
+          </div>
+        </div>
+
+        <div class="daily-section">
+          <div class="tasks-heading">
+            <h3>Daily Huss tasks</h3>
+          </div>
+          <div class="task-list" id="daily-task-list"></div>
+        </div>
+
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-title">What do you need to do?</label>
+          <input id="task-title" name="title" type="text" maxlength="120" placeholder="What do you need to do?" autocomplete="off" required>
+          <label class="sr-only" for="task-date">Due date</label>
+          <input id="task-date" name="dueDate" type="date" required>
+          <button class="add-button" type="submit"><span aria-hidden="true">+</span> Add task</button>
+        </form>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+
+        <div class="tasks-heading">
+          <h3>Your tasks <span class="task-count" id="task-count">0</span></h3>
+        </div>
+        <div class="task-list" id="task-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </body>
+</html>
