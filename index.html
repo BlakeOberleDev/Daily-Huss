@@ -7,6 +7,7 @@
     <meta name="description" content="A simple daily task check-in.">
     <title>Daily Huss</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="game-state.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -15,7 +16,10 @@
         <a class="wordmark" href="./" aria-label="Daily Huss home">
           <span>Daily Huss</span>
         </a>
-        <span class="today-date" id="today-date"></span>
+        <div class="topbar-actions">
+          <span class="today-date" id="today-date"></span>
+          <a class="add-button quest-nav" href="quests.html">Questing</a>
+        </div>
       </header>
 
       <section class="hero" aria-labelledby="page-title">
@@ -27,7 +31,7 @@
           <h2>Today</h2>
           <div class="huss-score" aria-live="polite">
             <span class="score-number" id="score-number">0</span>
-            <span class="score-copy"><strong>HUSS POINTS</strong></span>
+            <span class="score-copy"><strong>HUSS POINTS</strong><span>LEVEL <b id="level-number">1</b></span></span>
           </div>
         </div>
 

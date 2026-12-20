@@ -1,0 +1,51 @@
+Quest 1, Impress your crush
+
+State 1: 
+
+In this town everybody goes out to party, EXCEPT YOU! HUSS HUSS HUSS. 
+Except everyone looks at you weird, even your crush, Rachel Herbert
+Tonight, your best friend Jeremy Rittles is hosting a pool party for his birthday. Do you:
+
+- Show up to the party - 0 Huss Points - Go to state 2
+- Invite Rachel to go to the party with you - 100 Huss Points
+- Stay home and GRIND - 200 Huss Points
+
+State 2:
+
+You show up to the party and people are jumping off the diving board, theres even a competition beginning to start. Do you:
+
+- Sit in the corner and do nothing - 0 Huss Points - Go to state 1
+- Jump off the diving board - 200 Huss Points - go to state 3
+- Do a backflip off the diving board - 400 Huss Points go to state 4
+
+State 3: 
+
+If Huss points > 100
+    You land in the water with a perfect pencil dive. Right in front of Rachel Herbert! do you:
+    
+    - Continue on with the party - 0 Huss points - go to state 5
+    - Try to talk to Rachel Herbert - 200 Huss Points 
+Else
+    Not enough Huss! You slip off the diving board and almost hit your head. Do you:
+
+    - Hang your head in shame and go home - 0 Huss Points - Go to state 1
+
+State 4:
+
+If Huss Points > 100
+    You execute a perfect backflip! Right in front of Rachel herbert! Do you:
+    
+    - Continue on with the party - 0 Huss points - go to state 5
+    - Try to talk to Rachel Herbert - 200 Huss Points - go to state 6
+Else
+    Not enough Huss! You slip off the diving board and almost hit your head. Do you:
+
+    - Hang your head in shame and go home - 0 Huss Points - Go to state 1
+
+State 5: 
+    You hang out for the rest of the party and even get a few high fives from some people who say your preformance on the diving board but eventually the night ends and you have school tomorrow
+    You wake up super tired because you were out super late and as you are walking into the school, a car suddenly swerves, headed right toward your classmate, Robert Jalenandro! Do you:
+
+    - Do nothing - 0 Huss points
+    - Push Robert Jalenandro out of the way - 200 Huss points
+    - Jump in front of the car and stop it in it's tracks - 500 Huss Points

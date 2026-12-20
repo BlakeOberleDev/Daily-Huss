@@ -48,7 +48,51 @@ input:focus-visible {
   min-height: 62px;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   border-bottom: 1px solid var(--ink);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.level-indicator {
+  padding: 5px 7px;
+  border: 1px solid var(--ink);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.plain-button {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.plain-button:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.quest-nav {
+  display: inline-flex;
+  min-width: 0;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  box-shadow: none;
+  text-decoration: none;
 }
 
 .wordmark {
@@ -332,6 +376,228 @@ h2 {
   font-size: 12px;
 }
 
+.page-hero {
+  padding-top: 37px;
+  padding-bottom: 30px;
+}
+
+.page-content {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+}
+
+.quest-wallet {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.wallet-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.quest-wallet strong {
+  color: var(--rust-dark);
+  font-family: Impact, "Arial Narrow", var(--sans);
+  font-size: clamp(36px, 9vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.warning-note {
+  margin: 0 0 22px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--rust);
+  background: rgb(33 31 26 / 5%);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.quest-card {
+  padding: 17px 0 19px;
+  border-top: 1px solid var(--ink);
+}
+
+.quest-card h2,
+.completed-section h2 {
+  margin-bottom: 8px;
+  font-family: Impact, "Arial Narrow", var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.quest-card p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.quest-card .quest-meta {
+  margin-bottom: 13px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.quest-card .add-button {
+  min-height: 38px;
+  height: auto;
+}
+
+.add-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.completed-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 6px;
+  border: 1px solid var(--rust);
+  color: var(--rust-dark);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.completed-section {
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+}
+
+.completed-section > p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.completed-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.share-text {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 11px/1.5 var(--mono);
+}
+
+.share-text[hidden] {
+  display: none;
+}
+
+.status-message {
+  margin: 15px 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--rust);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.quest-description {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.adventure-content {
+  max-width: 680px;
+}
+
+.adventure-panel {
+  padding: 19px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.adventure-panel h2 {
+  margin-bottom: 12px;
+  font-family: Impact, "Arial Narrow", var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.adventure-panel > p:not(.status-message) {
+  max-width: 62ch;
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.choice-list {
+  display: grid;
+  gap: 8px;
+}
+
+.choice-button {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.choice-button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.choice-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.choice-cost {
+  color: var(--rust-dark);
+  font-family: var(--mono);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.choice-button:hover:not(:disabled) .choice-cost {
+  color: var(--surface);
+}
+
+.adventure-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -347,8 +613,36 @@ h2 {
     width: calc(100% - 32px);
   }
 
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .level-indicator {
+    font-size: 8px;
+  }
+
+  .plain-button {
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .quest-nav {
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
   .hero {
     padding: 39px 0 33px;
+  }
+
+  .page-hero {
+    padding-top: 30px;
+    padding-bottom: 25px;
+  }
+
+  .page-content {
+    padding-top: 18px;
   }
 
   h1 {
@@ -376,6 +670,14 @@ h2 {
   .add-button {
     min-width: 0;
     padding: 0 8px;
+  }
+
+  .choice-button {
+    align-items: flex-start;
+  }
+
+  .choice-cost {
+    padding-top: 2px;
   }
 }
 

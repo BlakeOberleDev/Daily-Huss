@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d7d1c3">
+    <meta name="description" content="Choose a Daily Huss quest.">
+    <title>Quests — Daily Huss</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game-state.js" defer></script>
+    <script src="quests.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <span class="wordmark">Daily Huss</span>
+        <div class="topbar-actions">
+          <span class="level-indicator">LEVEL <span id="player-level">1</span></span>
+          <button class="plain-button" id="return-home" type="button">Main page</button>
+        </div>
+      </header>
+
+      <section class="hero page-hero">
+        <h1>Choose a <span>quest.</span></h1>
+      </section>
+
+      <section class="page-content">
+        <div class="quest-wallet" aria-live="polite">
+          <span class="wallet-label">HUSS BALANCE</span>
+          <strong id="huss-points">0</strong>
+        </div>
+        <p class="warning-note">Quest runs are temporary. Refreshing or leaving resets your progress; spent HUSS is never refunded.</p>
+        <div class="quest-list" id="quest-list" aria-live="polite"></div>
+        <p class="form-error" id="quest-error" role="alert" hidden></p>
+
+        <section class="completed-section" aria-labelledby="completed-heading">
+          <h2 id="completed-heading">Completed quests</h2>
+          <p id="completed-empty">No quests completed yet.</p>
+          <ul class="completed-list" id="completed-list"></ul>
+          <button class="add-button" id="share-completions" type="button" hidden>Share completions</button>
+          <textarea class="share-text" id="share-text" rows="4" readonly hidden aria-label="Shareable quest completions"></textarea>
+          <p class="status-message" id="share-status" role="status" hidden></p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

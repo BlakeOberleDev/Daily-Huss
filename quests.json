@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "id": "impress-your-crush",
+      "title": "Quest 1: Impress your crush",
+      "description": "Impress Rachel Herbert",
+      "requiredLevel": 1,
+      "levelReward": 1,
+      "startNodeId": "state-1",
+      "nodes": [
+        {
+          "id": "state-1",
+          "title": "The invitation",
+          "text": "In this town, everybody goes out to party, except you. Even your crush, Rachel Herbert, looks at you a little strangely. Tonight, your best friend Jeremy Rittles is hosting a pool party for his birthday.",
+          "choices": [
+            {
+              "id": "show-up",
+              "text": "Show up to the party",
+              "cost": 0,
+              "nextNodeId": "state-2"
+            },
+            {
+              "id": "invite-rachel",
+              "text": "Invite Rachel to go to the party with you",
+              "cost": 100,
+              "setFlags": {
+                "rachelInvited": true
+              },
+              "nextNodeId": "state-2"
+            },
+            {
+              "id": "stay-home-and-grind",
+              "text": "Stay home and grind",
+              "cost": 200,
+              "nextNodeId": "ending-grind"
+            }
+          ]
+        },
+        {
+          "id": "state-2",
+          "title": "The diving board",
+          "text": "People are jumping off the diving board, and a competition is about to begin.",
+          "variants": [
+            {
+              "requiresFlags": ["rachelInvited"],
+              "text": "Rachel accepted your invitation. You arrive at the party together. People are jumping off the diving board, and a competition is about to begin."
+            }
+          ],
+          "choices": [
+            {
+              "id": "sit-out",
+              "text": "Sit in the corner and do nothing",
+              "cost": 0,
+              "nextNodeId": "state-1"
+            },
+            {
+              "id": "pencil-dive",
+              "text": "Jump off the diving board",
+              "cost": 200,
+              "nextNodeId": "state-3"
+            },
+            {
+              "id": "backflip",
+              "text": "Do a backflip off the diving board",
+              "cost": 400,
+              "nextNodeId": "state-4"
+            }
+          ]
+        },
+        {
+          "id": "state-3",
+          "title": "A clean dive",
+          "minHussPoints": 101,
+          "onInsufficientHussNodeId": "state-3-fail",
+          "text": "You land a perfect pencil dive right in front of Rachel. What do you do next?",
+          "choices": [
+            {
+              "id": "continue-party",
+              "text": "Continue on with the party",
+              "cost": 0,
+              "nextNodeId": "state-5"
+            },
+            {
+              "id": "talk-to-rachel",
+              "text": "Try to talk to Rachel",
+              "cost": 200,
+              "nextNodeId": "state-6"
+            }
+          ]
+        },
+        {
+          "id": "state-3-fail",
+          "title": "Not enough HUSS",
+          "text": "You didn't have enough HUSS left to land the dive cleanly. You slip off the board and climb out, embarrassed but okay.",
+          "choices": [
+            {
+              "id": "go-home-after-dive",
+              "text": "Hang your head and go home",
+              "cost": 0,
+              "nextNodeId": "state-1"
+            }
+          ]
+        },
+        {
+          "id": "state-4",
+          "title": "The backflip",
+          "minHussPoints": 101,
+          "onInsufficientHussNodeId": "state-4-fail",
+          "text": "You execute a perfect backflip right in front of Rachel. What do you do next?",
+          "choices": [
+            {
+              "id": "continue-party-after-flip",
+              "text": "Continue on with the party",
+              "cost": 0,
+              "nextNodeId": "state-5"
+            },
+            {
+              "id": "talk-to-rachel-after-flip",
+              "text": "Try to talk to Rachel",
+              "cost": 200,
+              "nextNodeId": "state-6"
+            }
+          ]
+        },
+        {
+          "id": "state-4-fail",
+          "title": "Not enough HUSS",
+          "text": "You didn't have enough HUSS left to land the backflip safely. You slip off the board and climb out, embarrassed but okay.",
+          "choices": [
+            {
+              "id": "go-home-after-flip",
+              "text": "Hang your head and go home",
+              "cost": 0,
+              "nextNodeId": "state-1"
+            }
+          ]
+        },
+        {
+          "id": "state-5",
+          "title": "The next morning",
+          "text": "You stay at the party late and get a few high-fives for your dive. The next morning, while you’re walking into school, a car swerves toward your classmate Robert Jalenandro. How do you respond?",
+          "choices": [
+            {
+              "id": "do-nothing",
+              "text": "Do nothing",
+              "cost": 0,
+              "nextNodeId": "ending-missed-moment"
+            },
+            {
+              "id": "warn-robert",
+              "text": "Call out to warn Robert from the sidewalk",
+              "cost": 200,
+              "nextNodeId": "state-6"
+            },
+            {
+              "id": "get-help",
+              "text": "Call for help and alert a teacher from a safe place",
+              "cost": 500,
+              "nextNodeId": "state-6"
+            }
+          ]
+        },
+        {
+          "id": "state-6",
+          "title": "A good impression",
+          "victory": true,
+          "text": "You make a good impression on Rachel. She smiles and asks if you’d like to hang out again. Quest complete."
+        },
+        {
+          "id": "ending-grind",
+          "title": "A quiet night",
+          "ending": true,
+          "text": "You stay home and grind. The party goes on without you, and this quest remains unfinished."
+        },
+        {
+          "id": "ending-missed-moment",
+          "title": "The moment passes",
+          "ending": true,
+          "text": "The moment passes, and the day carries on. This quest remains unfinished."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#d7d1c3">
+    <meta name="description" content="Play a Daily Huss text adventure.">
+    <title>Quest — Daily Huss</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game-state.js" defer></script>
+    <script src="adventure.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <span class="wordmark">Daily Huss</span>
+        <div class="topbar-actions">
+          <span class="level-indicator">LEVEL <span id="player-level">1</span></span>
+          <button class="plain-button" id="return-main" type="button">Main page</button>
+        </div>
+      </header>
+
+      <section class="hero page-hero">
+        <h1 id="quest-title">Quest</h1>
+        <p class="quest-description" id="quest-description"></p>
+      </section>
+
+      <section class="page-content adventure-content">
+        <div class="quest-wallet" aria-live="polite">
+          <span class="wallet-label">HUSS BALANCE</span>
+          <strong id="huss-points">0</strong>
+        </div>
+        <p class="warning-note">This run is not saved. Refreshing or leaving restarts the quest. HUSS already spent stays spent.</p>
+        <p class="form-error" id="adventure-error" role="alert" hidden></p>
+        <section class="adventure-panel" id="adventure-panel" aria-live="polite">
+          <h2 id="node-title"></h2>
+          <p id="node-text"></p>
+          <div class="choice-list" id="choice-list"></div>
+          <p class="status-message" id="adventure-status" role="status" hidden></p>
+          <div class="adventure-actions" id="adventure-actions"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,5 +1,4 @@
 const STORAGE_KEY = "daily-huss-tasks";
-const GAME_STATE_KEY = "daily-huss-game-state";
 const HUSS_PER_TASK = 1;
 const DAILY_HUSS_POINTS = 15;
 const DAILY_TASKS = [
@@ -18,6 +17,7 @@ const dailyTaskList = document.querySelector("#daily-task-list");
 const taskCount = document.querySelector("#task-count");
 const formError = document.querySelector("#form-error");
 const scoreNumber = document.querySelector("#score-number");
+const levelNumber = document.querySelector("#level-number");
 
 let today = new Date();
 let todayKey = toDateKey(today);
@@ -65,25 +65,6 @@ taskForm.addEventListener("submit", (event) => {
 
   taskForm.reset();
   render();
-  scheduleDayRollover();
-
-  window.addEventListener("focus", renderIfDateChanged);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) renderIfDateChanged();
-  });
-
-  function renderIfDateChanged() {
-    if (toDateKey(new Date()) !== todayKey) render();
-  }
-
-  function scheduleDayRollover() {
-    const now = new Date();
-    const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    window.setTimeout(() => {
-      render();
-      scheduleDayRollover();
-    }, nextDay.getTime() - now.getTime());
-  }
   taskTitleInput.focus();
 });
 
@@ -119,55 +100,23 @@ function saveTasks() {
 }
 
 function loadGameState() {
-  const defaultState = {
-    points: 0,
-    dailyDate: todayKey,
-    completedDailyTasks: [],
-  };
-
   try {
-    const saved = localStorage.getItem(GAME_STATE_KEY);
-    if (saved === null) return defaultState;
-
-    const parsed = JSON.parse(saved);
-    if (
-      parsed === null
-      || typeof parsed !== "object"
-      || !Number.isInteger(parsed.points)
-      || parsed.points < 0
-      || typeof parsed.dailyDate !== "string"
-      || !isValidDateKey(parsed.dailyDate)
-      || !Array.isArray(parsed.completedDailyTasks)
-      || !parsed.completedDailyTasks.every(
-        (id) => DAILY_TASKS.some((task) => task.id === id),
-      )
-    ) {
-      throw new Error("Saved HUSS progress has an unexpected format.");
-    }
-
-    if (parsed.dailyDate === todayKey) return parsed;
-
-    const resetState = {
-      ...parsed,
-      dailyDate: todayKey,
-      completedDailyTasks: [],
-    };
-    try {
-      localStorage.setItem(GAME_STATE_KEY, JSON.stringify(resetState));
-    } catch (error) {
-      showError("Couldn’t reset daily tasks in this browser. Check your storage settings and try again.");
-      console.error("Daily Huss could not reset daily task progress.", error);
-    }
-    return resetState;
+    return window.DailyHussState.load();
   } catch (error) {
     showError("Your saved HUSS points couldn’t be read. They’re still in browser storage; clear the damaged game data to start fresh.");
     console.error("Daily Huss could not load game progress from local storage.", error);
-    return defaultState;
+    return {
+      points: 0,
+      level: 1,
+      dailyDate: todayKey,
+      completedDailyTasks: [],
+      completedQuests: [],
+    };
   }
 }
 
 function saveGameState() {
-  localStorage.setItem(GAME_STATE_KEY, JSON.stringify(gameState));
+  window.DailyHussState.save(gameState);
 }
 
 function showError(message) {
@@ -217,6 +166,7 @@ function render() {
 
   taskCount.textContent = String(visibleTasks.length);
   scoreNumber.textContent = String(gameState.points);
+  levelNumber.textContent = String(gameState.level);
   renderDailyTasks();
   taskList.replaceChildren();
 
@@ -247,6 +197,12 @@ function refreshToday() {
     undefined,
     { weekday: "short", month: "short", day: "numeric" },
   ).format(today);
+  try {
+    saveGameState();
+  } catch (error) {
+    showError("Couldn’t reset daily tasks in this browser. Check your storage settings and try again.");
+    console.error("Daily Huss could not reset daily task progress.", error);
+  }
 }
 
 function renderDailyTasks() {
@@ -385,3 +341,22 @@ function toggleTask(task, isComplete) {
 }
 
 render();
+scheduleDayRollover();
+
+window.addEventListener("focus", renderIfDateChanged);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) renderIfDateChanged();
+});
+
+function renderIfDateChanged() {
+  if (toDateKey(new Date()) !== todayKey) render();
+}
+
+function scheduleDayRollover() {
+  const now = new Date();
+  const nextDay = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  window.setTimeout(() => {
+    render();
+    scheduleDayRollover();
+  }, nextDay.getTime() - now.getTime());
+}
